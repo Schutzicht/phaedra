@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import profileMain from '../assets/images/profile-main.jpg';
+---
+
+<section class="relative min-h-[100svh] flex flex-col justify-center items-center overflow-hidden px-4 pt-32 pb-40 md:py-20">
+    <!-- Background Elements -->
+    <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none z-0">
+        <div class="absolute top-10 left-10 w-64 h-64 bg-neon-pink rounded-full blur-[100px] animate-pulse"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-electric-blue rounded-full blur-[120px] animate-pulse delay-1000"></div>
+    </div>
+
+    <div class="z-10 text-center max-w-5xl mx-auto space-y-6 md:space-y-8 relative">
+        <div class="relative w-full flex justify-center items-center">
+            <!-- Profile Image (Floating to the side) -->
+            <div class="absolute -left-4 md:left-0 lg:left-10 top-0 md:top-1/4 w-24 h-24 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden border-[4px] border-neon-pink z-20 shadow-[0_0_30px_rgba(236,72,153,0.4)] animate-float hidden sm:block">
+                <Image src={profileMain} alt="Phaedra Thenu" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+            </div>
+            
+            <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-[10rem] font-black tracking-tighter leading-[0.85] uppercase group z-10 text-center md:text-left">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400 group-hover:translate-x-2 transition-transform duration-500 z-10">Phaedra</span>
+                <span class="block text-white hover:text-neon-pink group-hover:translate-x-2 transition-all duration-300 delay-75 z-10">Thenu</span>
+                
+                <!-- Profile Image Mobile (Floating Bottom Right) -->
+                <div class="sm:hidden absolute -right-4 -bottom-4 w-20 h-20 rounded-full overflow-hidden border-2 border-neon-pink z-20 shadow-[0_0_20px_rgba(236,72,153,0.4)] animate-float">
+                    <Image src={profileMain} alt="Phaedra Thenu" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+                </div>
+            </h1>
+        </div>
+
+        <div class="relative inline-block rotate-[-2deg] bg-neon-pink text-deep-dark font-display font-bold text-base md:text-3xl px-6 py-2 uppercase shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] md:shadow-[8px_8px_0px_0px_rgba(255,255,255,1)] transform hover:rotate-2 hover:scale-110 transition-all duration-300 cursor-default mt-8 md:mt-12 mx-4 md:mx-0">
+            Creative Professional
+        </div>
+
+        <p class="font-display text-sm md:text-lg font-light max-w-2xl mx-auto mt-6 md:mt-8 text-gray-200 leading-relaxed px-4 sm:px-8 md:px-4">
+            Welkom in mijn <span class="font-bold text-white tracking-widest">CREATIEVE PORTFOLIO</span>.<br class="hidden md:block" />
+            Ik maak <span class="text-electric-blue font-bold tracking-widest">visuele content</span> die de aandacht opeist, prikkelt en jouw werk tot leven brengt.
+        </p>
+
+        <div class="pt-8 md:pt-10 flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-xs sm:max-w-none mx-auto">
+            <a href="#work" class="bg-white text-deep-dark font-display font-bold px-8 py-4 rounded-full hover:bg-neon-pink hover:text-white transition-all duration-300 text-sm md:text-base uppercase tracking-widest transform hover:-translate-y-1 shadow-lg w-full sm:w-auto">
+                Bekijk mijn werk
+            </a>
+             <a href="#contact" class="border border-white text-white font-display font-bold px-8 py-4 rounded-full hover:bg-white hover:text-deep-dark transition-all duration-300 text-sm md:text-base uppercase tracking-widest w-full sm:w-auto">
+                Contact
+            </a>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 animate-bounce flex flex-col items-center">
+       <span class="text-[10px] md:text-xs text-white/50 uppercase tracking-widest font-mono mb-2 hidden md:block">Scroll</span>
+       <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white opacity-50"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+    </div>
+</section>

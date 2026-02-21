@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import profileMain from '../assets/images/profile-main.jpg';
+import stickerHello from '../assets/images/sticker-hello.png';
+import stickerNokia from '../assets/images/sticker-nokia.png';
+---
+
+<section id="about" class="py-20 px-4 md:px-10 bg-deep-dark relative overflow-hidden">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <!-- Text Content -->
+        <div class="order-2 md:order-1 space-y-6">
+            <h2 class="text-4xl md:text-6xl font-bold uppercase mb-8">
+                Wie ben <span class="text-neon-pink italic font-serif lowercase">ik?</span>
+            </h2>
+            <div class="space-y-4 text-lg md:text-xl text-gray-300 font-light leading-relaxed">
+                <p>
+                    Ik ben <span class="text-white font-bold">Phaedra Thenu</span>, een creatieve communicatie professional met een passie voor verhalen vertellen.
+                </p>
+                <p>
+                    Bij <strong class="text-electric-blue">Dockwize</strong> ben ik verantwoordelijk voor het creëren en verspreiden van relevante content over alle online kanalen. 
+                    Denk hierbij aan social media posts (statisch, carrousel, Reels, stories), nieuwsartikelen, website updates en offline materiaal.
+                </p>
+                <p>
+                    Daarnaast ondersteun ik bij events met social media dagrapportages. Ik ben <span class="text-neon-pink font-bold">creatief, nuchter en resultaatgericht</span>.
+                </p>
+            </div>
+            
+            <div class="pt-6">
+                 <div class="inline-block bg-acid-green text-deep-dark font-display font-bold rotate-1 p-4 shadow-lg">
+                    #Socials #Content #Design
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual / Sticker Area -->
+        <div class="order-1 md:order-2 relative flex justify-center">
+            <div class="relative w-80 h-96 md:w-[400px] md:h-[500px]">
+                <div class="absolute inset-0 bg-gray-800 rotate-3 rounded-xl border-2 border-white/20"></div>
+                <!-- Real Profile Image -->
+                <div class="absolute inset-0 bg-gray-900 -rotate-2 rounded-xl border-2 border-white/20 z-10 overflow-hidden flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-500">
+                    <Image src={profileMain} alt="Phaedra Thenu" class="w-full h-full object-cover" />
+                </div>
+                
+                <!-- Stickers -->
+                <div class="absolute -top-10 -right-10 w-32 h-32 md:w-40 md:h-40 z-20 animate-float">
+                    <Image src={stickerHello} alt="Hello Sticker" class="w-full h-full object-contain drop-shadow-2xl" />
+                </div>
+                 <div class="absolute -bottom-8 -left-8 w-24 h-24 md:w-32 md:h-32 z-20 rotate-[-15deg] transform hover:scale-110 transition-transform">
+                    <Image src={stickerNokia} alt="Retro Nokia" class="w-full h-full object-contain drop-shadow-xl" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

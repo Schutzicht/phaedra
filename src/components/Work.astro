@@ -1,0 +1,120 @@
+---
+const projects = [
+  {
+    title: "Dockwize Flexwerkdag",
+    role: "Content & Communicatie",
+    period: "Feb '25 – Heden",
+    description: "Creatie van social posts, website updates en event support.",
+    tags: ["Social Media", "Events", "Copy"],
+    color: "bg-electric-blue",
+    textColor: "text-electric-blue",
+    colSpan: "md:col-span-1",
+    video: "/portfolio-dockwize-recap-flexwerkdag.mp4",
+  },
+  {
+    title: "Innovatiepunt KAAP",
+    role: "Online Zichtbaarheid",
+    period: "Aug '25 – Heden",
+    description: "Vergroten van online zichtbaarheid en content verspreiding.",
+    tags: ["Strategie", "Content"],
+    color: "bg-neon-pink",
+    textColor: "text-neon-pink",
+    colSpan: "md:col-span-1",
+    video: "/portfolio-kaap-informatief-reel.mp4",
+  },
+  {
+    title: "De Drvkkery",
+    role: "TikTok Strategie",
+    period: "Jan '25 – Jun '25",
+    description: "Afstudeeropdracht: TikTok strategie ontwikkeld voor #BookTokkers.",
+    tags: ["TikTok", "Research", "Video"],
+    color: "bg-acid-green",
+    textColor: "text-acid-green",
+    colSpan: "md:col-span-1",
+    video: "/portfolio-drukkerij-boek.mp4",
+  },
+  {
+    title: "Dockwize Recap",
+    role: "Content Creator",
+    period: "2024 - 2025",
+    description: "Terugblik op een succesvol jaar binnen de hub.",
+    tags: ["Video", "Edit"],
+    color: "bg-electric-blue",
+    textColor: "text-electric-blue",
+    colSpan: "md:col-span-1",
+    video: "/portfolio-dockwize-recap-2025-jaar.mp4",
+  },
+  {
+    title: "KAAP Opening",
+    role: "Event Registratie",
+    period: "Aug '25 – Heden",
+    description: "Sfeerverslag en recap van de feestelijke opening.",
+    tags: ["Events", "Video"],
+    color: "bg-neon-pink",
+    textColor: "text-neon-pink",
+    colSpan: "md:col-span-1",
+    video: "/portfolio-kaap-opening-recap-reel.mp4",
+  },
+  {
+    title: "De Drvkkery Behind the Scenes",
+    role: "Content Creator",
+    period: "Jan '25 – Jun '25",
+    description: "Een unieke blik achter de schermen bij De Drvkkery.",
+    tags: ["TikTok", "Video"],
+    color: "bg-acid-green",
+    textColor: "text-acid-green",
+    colSpan: "md:col-span-1",
+    video: "/portfolio-drukkerij.mp4",
+  }
+];
+---
+
+<section id="work" class="py-20 px-4 md:px-10 bg-deep-dark">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-4xl md:text-7xl font-bold uppercase mb-16 text-center">
+            Mijn <span class="text-white hover:text-neon-pink transition-colors duration-500">Werk</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8 gap-y-16 auto-rows-fr">
+            {projects.map((project) => (
+                <div class={`flex flex-col gap-6 ${project.colSpan} group items-center`}>
+                    
+                    <!-- Phone Mockup -->
+                    <div class={`relative w-full max-w-[280px] aspect-[9/16] rounded-[2.5rem] border-[6px] border-white bg-black overflow-hidden shadow-[0_20px_50px_rgba(255,255,255,0.1)] transition-transform duration-500 group-hover:-translate-y-4 group-hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] group-hover:border-${project.color.replace('bg-', '')}`}>
+                        <!-- Camera Notch -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-white rounded-b-xl z-20 transition-colors duration-500 group-hover:bg-black"></div>
+                        
+                        <!-- Video -->
+                        <div class="absolute inset-0 z-0">
+                            <video src={project.video} autoplay loop muted playsinline class="w-full h-full object-cover"></video>
+                            <!-- Subtle color tint on hover -->
+                            <div class={`absolute inset-0 opacity-0 mix-blend-multiply ${project.color} transition-opacity duration-500 group-hover:opacity-40`}></div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="flex flex-col text-center px-4 max-w-[320px] w-full mt-2">
+                        <div class="flex justify-center items-center gap-2 flex-wrap mb-4">
+                            <span class={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded bg-white/10 text-white`}>{project.period}</span>
+                            {project.tags.map(tag => (
+                                <span class="text-[10px] uppercase border border-white/20 text-gray-300 px-2 py-0.5 rounded-full">{tag}</span>
+                            ))}
+                        </div>
+
+                        <h3 class={`text-2xl font-display font-bold mb-2 text-white transition-colors`}>
+                            {project.title}
+                        </h3>
+                        
+                        <p class={`text-sm font-bold uppercase mb-3 ${project.textColor}`}>
+                            {project.role}
+                        </p>
+
+                        <p class={`text-sm leading-relaxed text-gray-400`}>
+                            {project.description}
+                        </p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@theme {
+    --font-sans: 'Inter', sans-serif;
+    --font-display: 'Unbounded', sans-serif;
+    --font-hand: 'Rock Salt', cursive;
+
+    --color-neon-pink: #ec4899;
+    --color-electric-blue: #3b82f6;
+    --color-acid-green: #a3e635;
+    --color-deep-dark: #0a0a0a;
+    --color-off-white: #f4f4f5;
+
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-slide-up: slideUp 0.8s ease-out forwards;
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(100px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+}
+
+/* Custom Utilities */
+.text-stroke-1 {
+    -webkit-text-stroke: 1px currentColor;
+}
+
+.text-stroke-2 {
+    -webkit-text-stroke: 2px currentColor;
+}
+
+body {
+    background-color: var(--color-deep-dark);
+    color: var(--color-off-white);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+}

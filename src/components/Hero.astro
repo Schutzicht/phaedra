@@ -15,15 +15,15 @@ import profileMain from '../assets/images/profile-main.jpg';
             <h1 class="text-6xl sm:text-7xl md:text-8xl lg:text-[10rem] font-black tracking-tighter leading-[0.85] uppercase group z-10 text-center">
                 <span class="block text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400 group-hover:scale-105 transition-transform duration-500 z-10">Phaedra</span>
                 <span class="block text-white hover:text-neon-pink group-hover:scale-105 transition-all duration-300 delay-75 z-10">Thenu</span>
-                
-                <!-- Profile Image Mobile (Floating Bottom Right) -->
-                <div class="sm:hidden absolute -right-4 -bottom-4 w-20 h-20 rounded-full overflow-hidden border-2 border-neon-pink z-20 shadow-[0_0_20px_rgba(236,72,153,0.4)] animate-float">
-                    <Image src={profileMain} alt="Phaedra Thenu" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
-                </div>
             </h1>
 
-            <!-- Profile Image Desktop (Floating to the right) -->
-            <div class="absolute right-0 md:right-10 lg:right-20 top-0 md:top-1/4 w-24 h-24 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden border-[4px] border-neon-pink z-20 shadow-[0_0_30px_rgba(236,72,153,0.4)] animate-float hidden sm:block">
+            <!-- Profile Image Mobile (Floating Bottom Right within container) -->
+            <div class="sm:hidden absolute right-0 -bottom-12 w-20 h-20 rounded-full overflow-hidden border-2 border-neon-pink z-20 shadow-[0_0_20px_rgba(236,72,153,0.4)] animate-float">
+                <Image src={profileMain} alt="Phaedra Thenu" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+            </div>
+            
+            <!-- Profile Image Desktop (Floating right edge clear of text) -->
+            <div class="absolute -right-4 md:-right-12 lg:-right-32 top-0 md:top-1/4 w-24 h-24 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-full overflow-hidden border-[4px] border-neon-pink z-20 shadow-[0_0_30px_rgba(236,72,153,0.4)] animate-float hidden sm:block">
                 <Image src={profileMain} alt="Phaedra Thenu" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
             </div>
         </div>
